@@ -98,24 +98,10 @@
   color: var(--color-on-secondary-muted);
 }
 
-/* Footer contact links (email, phone): used by components/layout/Footer.jsx */
-.footer-link {
+/* Footer contact text (email, phone), plain text so it can be copied: used by components/layout/Footer.jsx */
+.footer-contact {
   color: var(--color-on-secondary-muted);
   font-size: var(--font-size-small);
-  text-decoration: none;
-  transition: opacity 150ms ease;
-}
-
-/* Footer link hover */
-.footer-link:hover {
-  opacity: 0.75;
-}
-
-/* Footer link keyboard focus ring (amber, because the indigo ring is invisible on the dark footer) */
-.footer-link:focus-visible {
-  outline: var(--focus-ring-width) solid var(--color-primary);
-  outline-offset: var(--focus-ring-width);
-  border-radius: var(--radius-small);
 }
 
 /* Extra large "Coming Soon" title: used by components/sections/ComingSoonSection.jsx */
