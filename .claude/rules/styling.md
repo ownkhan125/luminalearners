@@ -35,13 +35,32 @@
 
 ## Design system (filled in per project)
 
-- Style: [e.g. flat / glass / clay / neumorphic / brutalist / dark]
-- Colors: [list each color with its role: background, text, muted text, primary, secondary,
-  success, error, highlight]
-- Font: [name]. Weights: headings [800], body [500], buttons [700].
-- Radius scale: [small / medium / large / full].
-- Shadows: [names and where they are used].
-- Background: [plain color / gradient / image].
+- Style: clean and flat, light warm background, amber accents on deep indigo text.
+- Brand palette: **Amber Honey `#edaa25`** + **Space Indigo `#2d334b`**. Every other color is a tint
+  or shade of these two. Use the ROLE variables in classes, never `--brand-*` directly.
+- Colors (role → variable → value):
+  - Page background → `--color-background` → `#fdfbf6` (warm off-white)
+  - Cards / panels → `--color-surface` → `#ffffff`
+  - Text → `--color-text` → Space Indigo `#2d334b`
+  - Muted text → `--color-text-muted` → `#5c6178`
+  - Primary (main buttons, brand accents) → `--color-primary` → Amber Honey `#edaa25`
+  - Text on primary → `--color-on-primary` → Space Indigo (white on amber fails contrast)
+  - Secondary (secondary buttons, dark panels, footer) → `--color-secondary` → Space Indigo
+  - Text on secondary → `--color-on-secondary` → `#ffffff`; muted → `--color-on-secondary-muted` → `#c4c7d4`
+  - Highlight (badges, selection) → `--color-highlight` → `#fbecc9`
+  - Borders → `--color-border` → `#e3e4ea`; focus ring → `--color-focus` → Space Indigo
+  - Success → `--color-success` → `#2e7d4f`; error → `--color-error` → `#b3261e`
+- Fonts:
+  - Primary / display: **Space Grotesk** (`--font-display`) — h1, h2, h3 and the logo only.
+    Weight 700 (`--font-weight-heading`), slightly tight letter spacing (`--letter-spacing-heading`).
+  - Secondary / main: **Source Sans 3** (`--font-main`) — body, paragraphs, buttons, links, forms.
+    Weights: body 400, buttons 600.
+  - Accent (third font, very rare): **Asimovian** (`--font-accent`) — only for a few special words
+    where a third font is truly needed (e.g. one decorative word or label). Weight 400 only.
+    Never for body text, buttons or normal headings. Add its CSS class only when the first component needs it.
+- Radius scale: small 8px / medium 12px / large 20px (cards) / full (buttons).
+- Shadows: `--shadow-card` (soft indigo-tinted, cards), `--shadow-button` (amber glow, primary button).
+- Background: plain `--color-background`. Footer is a dark Space Indigo panel.
 
 ## Responsive: exactly 3 screens
 

@@ -6,7 +6,7 @@ export default function HeroSection() {
     <section id="hero" className="mx-auto w-full max-w-6xl px-4 py-20 md:py-28">
       {/* Headline and intro */}
       <div className="max-w-3xl">
-        <h1>Lumia Learners</h1>
+        <h1>Lumina Learners</h1>
         <p className="text-lead text-muted mt-6">One sentence that explains what the website offers.</p>
       </div>
 

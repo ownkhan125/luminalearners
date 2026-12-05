@@ -10,12 +10,20 @@ body {
   line-height: var(--line-height-body);
 }
 
-/* All headings: heavy weight and tight line height */
+/* All headings: display font (Space Grotesk) and tight line height */
 h1,
 h2,
 h3 {
+  font-family: var(--font-display);
   font-weight: var(--font-weight-heading);
   line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-heading);
+}
+
+/* Text selection: soft amber highlight, used on every route */
+::selection {
+  background-color: var(--color-highlight);
+  color: var(--color-text);
 }
 
 /* Heading sizes (values change per screen in responsive.css) */

@@ -1,4 +1,4 @@
-# Lumia Learners — Plan
+# Lumina Learners — Plan
 
 This file is the single source of truth for what we build and in which order.
 Every step is small, gets its own commit, and starts only after the owner approves it.
@@ -13,7 +13,7 @@ When a step is done, it gets a ✅.
 | Topic | Decision |
 |---|---|
 | Pages | [Home, About, Contact ...] |
-| Design style | [see styling.md → Design system] |
+| Design style | Clean flat, Amber Honey + Space Indigo, Space Grotesk + Source Sans 3 (styling.md → Design system) |
 | Animation library | [none / Motion] |
 | 3D / scroll libraries | Not used (no Three.js, no GSAP) |
 | Data | [dummy content first / API later] |
@@ -28,7 +28,7 @@ When a step is done, it gets a ✅.
 
 ### Part A — Foundation
 - [x] ✅ **Step 1 — Setup.** Rule files, styles/ skeleton, globals.css, root layout with the font.
-- [ ] **Step 2 — Theme.** Fill theme.css and the "Design system" part of styling.md with the owner's choices.
+- [x] ✅ **Step 2 — Theme.** Fill theme.css and the "Design system" part of styling.md with the owner's choices.
 - [ ] **Step 3 — UI kit.** First reusable pieces (Button, Card) + their CSS classes.
 - [ ] **Step 4 — Layout.** Navbar and Footer in app/(site)/layout.jsx.
 

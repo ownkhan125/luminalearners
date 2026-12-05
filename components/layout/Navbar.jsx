@@ -7,7 +7,7 @@ export default function Navbar() {
       <nav className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-4">
         {/* Brand */}
         <Link href="/" className="site-logo">
-          Lumia Learners
+          Lumina Learners
         </Link>
 
         {/* Page links: hidden on mobile, shown from tablet up */}

@@ -20,6 +20,7 @@
   font-weight: var(--font-weight-button);
   border: none;
   border-radius: var(--radius-full);
+  box-shadow: var(--shadow-button);
   cursor: pointer;
   transition: transform 150ms ease, opacity 150ms ease;
 }
@@ -45,8 +46,9 @@
 /* Secondary button: used by Button with variant="secondary" */
 .button-secondary {
   background-color: transparent;
-  color: var(--color-text);
-  border: var(--border-width) solid var(--color-border);
+  color: var(--color-secondary);
+  border: var(--border-width) solid var(--color-secondary);
+  box-shadow: none;
 }
 
 /* Site header bar: used by components/layout/Navbar.jsx */
@@ -58,6 +60,8 @@
 /* Brand name in the navbar: used by components/layout/Navbar.jsx */
 .site-logo {
   color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: var(--font-size-logo);
   font-weight: var(--font-weight-heading);
   text-decoration: none;
 }
@@ -83,8 +87,13 @@
   border-radius: var(--radius-small);
 }
 
-/* Site footer bar: used by components/layout/Footer.jsx */
+/* Site footer bar: dark indigo panel, used by components/layout/Footer.jsx */
 .site-footer {
-  background-color: var(--color-surface);
-  border-top: var(--border-width) solid var(--color-border);
+  background-color: var(--color-secondary);
+  color: var(--color-on-secondary);
+}
+
+/* Muted text inside the dark footer (normal muted color is too dark on indigo) */
+.site-footer .text-muted {
+  color: var(--color-on-secondary-muted);
 }

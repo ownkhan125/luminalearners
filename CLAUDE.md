@@ -1,10 +1,10 @@
 @AGENTS.md
 
-# Lumia Learners — Project Instructions
+# Lumina Learners — Project Instructions
 
 ## About the project
 
-Lumia Learners is [one sentence: what the website does and for whom].
+Lumina Learners is [one sentence: what the website does and for whom].
 
 The developer is mid-level and must be able to read, own and extend every file without help.
 Clarity always beats cleverness.
@@ -17,7 +17,8 @@ The full rulebook is `docs/workflow.pdf`. This file and `.claude/rules/styling.m
 - Tailwind CSS v4 for layout + plain CSS files for the look. Styling rules: `.claude/rules/styling.md`.
 - Animation library: [none / Motion — decided with the owner].
 - 3D / scroll libraries (Three.js, GSAP, ...): not used. Only after a separate owner approval.
-- Font: [font name] via `next/font/google`, loaded once in `app/layout.jsx`.
+- Fonts via `next/font/google`, loaded once in `app/layout.jsx`: Space Grotesk (display: headings, logo)
+  and Source Sans 3 (main: body, buttons). Colors: Amber Honey + Space Indigo (see styling.md).
 
 ## Commands
 
