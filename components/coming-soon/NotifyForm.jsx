@@ -52,76 +52,89 @@ export default function NotifyForm({ onClose }) {
     }
   }
 
-  // Success: thank-you message and a close button
+  // Success: title, thank-you message and a close button.
+  // The title keeps id="notify-modal-title" because the modal uses it as its accessible name.
   if (isSubmitted) {
     return (
-      <div className="flex flex-col items-start gap-6" role="status">
-        <p className="form-success">Thank you! We will get in touch with you soon.</p>
-        <Button onClick={onClose}>Close</Button>
+      <div role="status">
+        <h2 id="notify-modal-title" className="modal-title mb-6 pr-10">
+          Success
+        </h2>
+        <div className="flex flex-col items-start gap-6">
+          <p className="form-success">Thank you! We will get in touch with you soon.</p>
+          <Button onClick={onClose}>Close</Button>
+        </div>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleNotifySubmit} noValidate className="flex flex-col gap-5">
-      <FormField
-        id="fullName"
-        label="Full name"
-        value={fullName}
-        onChange={(event) => setFullName(event.target.value)}
-        error={errors.fullName}
-        autoComplete="name"
-        autoFocus
-      />
+    <>
+      {/* Title (id used by the modal as its accessible name) */}
+      <h2 id="notify-modal-title" className="modal-title mb-6 pr-10">
+        Get In Touch
+      </h2>
 
-      {/* Phone number with country select (flag + calling code). Look = .phone-input in styles/components.css */}
-      <div className="flex flex-col gap-2">
-        <label htmlFor="phoneNumber" className="form-label">
-          Phone number with country code
-        </label>
-        <PhoneInput
-          id="phoneNumber"
-          value={phoneNumber}
-          onChange={setPhoneNumber}
-          autoComplete="tel"
-          aria-invalid={errors.phoneNumber ? "true" : "false"}
-          aria-describedby={errors.phoneNumber ? "phoneNumber-error" : undefined}
-          className="phone-input gap-3 px-4 py-3"
+      <form onSubmit={handleNotifySubmit} noValidate className="flex flex-col gap-5">
+        <FormField
+          id="fullName"
+          label="Full name"
+          value={fullName}
+          onChange={(event) => setFullName(event.target.value)}
+          error={errors.fullName}
+          autoComplete="name"
+          autoFocus
         />
-        {errors.phoneNumber && (
-          <p id="phoneNumber-error" className="form-error">
-            {errors.phoneNumber}
-          </p>
-        )}
-      </div>
 
-      <FormField
-        id="email"
-        label="Email"
-        type="email"
-        value={email}
-        onChange={(event) => setEmail(event.target.value)}
-        error={errors.email}
-        autoComplete="email"
-      />
+        {/* Phone number with country select (flag + calling code). Look = .phone-input in styles/components.css */}
+        <div className="flex flex-col gap-2">
+          <label htmlFor="phoneNumber" className="form-label">
+            Phone number with country code
+          </label>
+          <PhoneInput
+            id="phoneNumber"
+            value={phoneNumber}
+            onChange={setPhoneNumber}
+            autoComplete="tel"
+            aria-invalid={errors.phoneNumber ? "true" : "false"}
+            aria-describedby={errors.phoneNumber ? "phoneNumber-error" : undefined}
+            className="phone-input gap-3 px-4 py-3"
+          />
+          {errors.phoneNumber && (
+            <p id="phoneNumber-error" className="form-error">
+              {errors.phoneNumber}
+            </p>
+          )}
+        </div>
 
-      {/* Spam trap: hidden from people and screen readers, only bots fill it in */}
-      <div className="hidden" aria-hidden="true">
-        <label htmlFor="website">Website</label>
-        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
-      </div>
+        <FormField
+          id="email"
+          label="Email"
+          type="email"
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+          error={errors.email}
+          autoComplete="email"
+        />
 
-      {/* Submit button and the error message when sending fails */}
-      <div className="mt-2 flex flex-col items-start gap-3">
-        <Button type="submit" disabled={isSending}>
-          {isSending ? "Sending..." : "Send"}
-        </Button>
-        {submitError && (
-          <p className="form-error" role="alert">
-            {submitError}
-          </p>
-        )}
-      </div>
-    </form>
+        {/* Spam trap: hidden from people and screen readers, only bots fill it in */}
+        <div className="hidden" aria-hidden="true">
+          <label htmlFor="website">Website</label>
+          <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+        </div>
+
+        {/* Submit button and the error message when sending fails */}
+        <div className="mt-2 flex flex-col items-start gap-3">
+          <Button type="submit" disabled={isSending}>
+            {isSending ? "Sending..." : "Send"}
+          </Button>
+          {submitError && (
+            <p className="form-error" role="alert">
+              {submitError}
+            </p>
+          )}
+        </div>
+      </form>
+    </>
   );
 }

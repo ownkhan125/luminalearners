@@ -84,11 +84,7 @@ export default function NotifyModal({ isOpen, onClose }) {
               <span aria-hidden="true">✕</span>
             </button>
 
-            {/* Title */}
-            <h2 id="notify-modal-title" className="modal-title mb-6 pr-10">
-              Get In Touch
-            </h2>
-
+            {/* Title + form (NotifyForm shows its own title: "Get In Touch", then "Success" after sending) */}
             <NotifyForm onClose={onClose} />
           </motion.div>
         </motion.div>
