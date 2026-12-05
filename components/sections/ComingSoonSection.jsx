@@ -59,7 +59,7 @@ export default function ComingSoonSection() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ ...FADE_UP, delay: BUTTON_DELAY }}
         >
-          <Button onClick={() => setIsModalOpen(true)}>Get in Touch</Button>
+          <Button onClick={() => setIsModalOpen(true)}>Get In Touch</Button>
         </motion.div>
       </div>
 
