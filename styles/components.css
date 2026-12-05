@@ -98,13 +98,24 @@
   color: var(--color-on-secondary-muted);
 }
 
-/* Brand label above the coming soon title (Asimovian accent font): used by components/sections/ComingSoonSection.jsx */
-.coming-soon-label {
-  color: var(--color-text-muted);
-  font-family: var(--font-accent);
-  font-size: var(--font-size-accent);
-  letter-spacing: var(--letter-spacing-accent);
-  text-transform: uppercase;
+/* Footer contact links (email, phone): used by components/layout/Footer.jsx */
+.footer-link {
+  color: var(--color-on-secondary-muted);
+  font-size: var(--font-size-small);
+  text-decoration: none;
+  transition: opacity 150ms ease;
+}
+
+/* Footer link hover */
+.footer-link:hover {
+  opacity: 0.75;
+}
+
+/* Footer link keyboard focus ring (amber, because the indigo ring is invisible on the dark footer) */
+.footer-link:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-primary);
+  outline-offset: var(--focus-ring-width);
+  border-radius: var(--radius-small);
 }
 
 /* Extra large "Coming Soon" title: used by components/sections/ComingSoonSection.jsx */

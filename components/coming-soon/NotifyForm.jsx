@@ -3,41 +3,52 @@
 import { useState } from "react";
 import Button from "@/components/ui/Button";
 import FormField from "@/components/ui/FormField";
-import PhoneInput, { isValidPhoneNumber } from "react-phone-number-input";
+import PhoneInput from "react-phone-number-input";
+import { validateContact } from "@/lib/contact-validation";
 
-// Simple email check: something@something.something
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-// Contact form: name + phone (with country select) + email, checked in the browser. UI only for now: nothing is sent or saved.
+// Contact form: name + phone (with country select) + email.
+// Checked in the browser, then sent to /api/contact, which saves it to Google Sheets.
 export default function NotifyForm({ onClose }) {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   // Phone number in international format (e.g. "+923001234567"), undefined while empty
   const [phoneNumber, setPhoneNumber] = useState();
   const [errors, setErrors] = useState({});
+  const [isSending, setIsSending] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  // Check all fields; show errors or the success message
-  function handleNotifySubmit(event) {
+  // Check all fields, then send them to the server; show errors or the success message
+  async function handleNotifySubmit(event) {
     event.preventDefault();
+    setSubmitError("");
 
-    const newErrors = {};
-    if (fullName.trim().length < 2) {
-      newErrors.fullName = "Please enter your name.";
-    }
-    // Phone: checked against the rules of the selected country by the phone package
-    if (!phoneNumber) {
-      newErrors.phoneNumber = "Please select your country and enter your phone number.";
-    } else if (!isValidPhoneNumber(phoneNumber)) {
-      newErrors.phoneNumber = "Please enter a valid phone number for the selected country.";
-    }
-    if (!EMAIL_PATTERN.test(email.trim())) {
-      newErrors.email = "Please enter a valid email address.";
-    }
-
+    const newErrors = validateContact({ fullName, phoneNumber, email });
     setErrors(newErrors);
-    if (Object.keys(newErrors).length === 0) {
-      setIsSubmitted(true);
+    if (Object.keys(newErrors).length > 0) return;
+
+    // Hidden spam-trap field: empty for real people (see the JSX below)
+    const website = event.currentTarget.elements.website.value;
+
+    setIsSending(true);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ fullName, phoneNumber, email, website }),
+      });
+      const result = await response.json();
+
+      if (result.ok) {
+        setIsSubmitted(true);
+      } else {
+        setSubmitError(result.error || "Something went wrong. Please try again.");
+      }
+    } catch {
+      // No internet or the server did not answer
+      setSubmitError("Something went wrong. Please try again.");
+    } finally {
+      setIsSending(false);
     }
   }
 
@@ -66,7 +77,7 @@ export default function NotifyForm({ onClose }) {
       {/* Phone number with country select (flag + calling code). Look = .phone-input in styles/components.css */}
       <div className="flex flex-col gap-2">
         <label htmlFor="phoneNumber" className="form-label">
-          Phone number
+          Phone number with country code
         </label>
         <PhoneInput
           id="phoneNumber"
@@ -94,9 +105,22 @@ export default function NotifyForm({ onClose }) {
         autoComplete="email"
       />
 
-      {/* Submit button */}
-      <div className="mt-2">
-        <Button type="submit">Send</Button>
+      {/* Spam trap: hidden from people and screen readers, only bots fill it in */}
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="website">Website</label>
+        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
+
+      {/* Submit button and the error message when sending fails */}
+      <div className="mt-2 flex flex-col items-start gap-3">
+        <Button type="submit" disabled={isSending}>
+          {isSending ? "Sending..." : "Send"}
+        </Button>
+        {submitError && (
+          <p className="form-error" role="alert">
+            {submitError}
+          </p>
+        )}
       </div>
     </form>
   );

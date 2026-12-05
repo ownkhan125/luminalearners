@@ -86,7 +86,7 @@ export default function NotifyModal({ isOpen, onClose }) {
 
             {/* Title */}
             <h2 id="notify-modal-title" className="modal-title mb-6 pr-10">
-              Contact us
+              Get in Touch
             </h2>
 
             <NotifyForm onClose={onClose} />
