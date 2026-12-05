@@ -1,0 +1,90 @@
+/*
+  Reusable look classes. Only looks here (color, font, radius, shadow, border, effects).
+  Spacing and layout are Tailwind utilities in the JSX.
+  A class is added here when the first component needs it.
+*/
+
+/* Card: used by components/ui/Card.jsx */
+.card {
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow-card);
+}
+
+/* Main button: used by components/ui/Button.jsx */
+.button {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--font-size-button);
+  font-weight: var(--font-weight-button);
+  border: none;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: transform 150ms ease, opacity 150ms ease;
+}
+
+/* Button hover: lift a little (transform only) */
+.button:hover {
+  transform: translateY(-2px);
+}
+
+/* Button keyboard focus ring */
+.button:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-width);
+}
+
+/* Button while disabled (busy submit) */
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Secondary button: used by Button with variant="secondary" */
+.button-secondary {
+  background-color: transparent;
+  color: var(--color-text);
+  border: var(--border-width) solid var(--color-border);
+}
+
+/* Site header bar: used by components/layout/Navbar.jsx */
+.site-header {
+  background-color: var(--color-background);
+  border-bottom: var(--border-width) solid var(--color-border);
+}
+
+/* Brand name in the navbar: used by components/layout/Navbar.jsx */
+.site-logo {
+  color: var(--color-text);
+  font-weight: var(--font-weight-heading);
+  text-decoration: none;
+}
+
+/* Navbar links: used by components/layout/Navbar.jsx */
+.nav-link {
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-button);
+  text-decoration: none;
+  transition: opacity 150ms ease;
+}
+
+/* Navbar link hover */
+.nav-link:hover {
+  opacity: 0.7;
+}
+
+/* Logo and navbar link keyboard focus ring */
+.site-logo:focus-visible,
+.nav-link:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-width);
+  border-radius: var(--radius-small);
+}
+
+/* Site footer bar: used by components/layout/Footer.jsx */
+.site-footer {
+  background-color: var(--color-surface);
+  border-top: var(--border-width) solid var(--color-border);
+}

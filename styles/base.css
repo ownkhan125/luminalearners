@@ -1,0 +1,47 @@
+/* Base styles: page background and default typography */
+
+/* Whole page: background, text color and body font, used on every route */
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-main);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-body);
+  line-height: var(--line-height-body);
+}
+
+/* All headings: heavy weight and tight line height */
+h1,
+h2,
+h3 {
+  font-weight: var(--font-weight-heading);
+  line-height: var(--line-height-heading);
+}
+
+/* Heading sizes (values change per screen in responsive.css) */
+h1 {
+  font-size: var(--font-size-h1);
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+}
+
+h3 {
+  font-size: var(--font-size-h3);
+}
+
+/* Muted text: subtitles, helper text and captions */
+.text-muted {
+  color: var(--color-text-muted);
+}
+
+/* Lead paragraph: the intro text under section headings */
+.text-lead {
+  font-size: var(--font-size-lead);
+}
+
+/* Small text: labels and footer notes */
+.text-small {
+  font-size: var(--font-size-small);
+}
