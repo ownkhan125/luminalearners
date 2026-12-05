@@ -97,3 +97,132 @@
 .site-footer .text-muted {
   color: var(--color-on-secondary-muted);
 }
+
+/* Brand label above the coming soon title (Asimovian accent font): used by components/sections/ComingSoonSection.jsx */
+.coming-soon-label {
+  color: var(--color-text-muted);
+  font-family: var(--font-accent);
+  font-size: var(--font-size-accent);
+  letter-spacing: var(--letter-spacing-accent);
+  text-transform: uppercase;
+}
+
+/* Extra large "Coming Soon" title: used by components/sections/ComingSoonSection.jsx */
+.coming-soon-title {
+  font-size: var(--font-size-display);
+}
+
+/* Modal backdrop: used by components/coming-soon/NotifyModal.jsx */
+.modal-overlay {
+  background-color: var(--color-overlay);
+}
+
+/* Modal panel: used by components/coming-soon/NotifyModal.jsx */
+.modal-panel {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow-modal);
+}
+
+/* Modal title (smaller than a page h2): used by components/coming-soon/NotifyModal.jsx */
+.modal-title {
+  font-size: var(--font-size-h3);
+}
+
+/* Modal close button (icon only): used by components/coming-soon/NotifyModal.jsx */
+.modal-close {
+  background: none;
+  border: none;
+  border-radius: var(--radius-full);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body);
+  line-height: 1;
+  cursor: pointer;
+  transition: opacity 150ms ease;
+}
+
+/* Close button hover */
+.modal-close:hover {
+  opacity: 0.7;
+}
+
+/* Close button keyboard focus ring */
+.modal-close:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-width);
+}
+
+/* Form label: used by components/ui/FormField.jsx */
+.form-label {
+  color: var(--color-text);
+  font-weight: var(--font-weight-button);
+}
+
+/* Text input: used by components/ui/FormField.jsx */
+.input {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-main);
+  font-size: var(--font-size-body);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-medium);
+}
+
+/* Input keyboard and mouse focus ring */
+.input:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: 0;
+}
+
+/* Input with an error: red border */
+.input[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+/* Error text under a field: used by components/ui/FormField.jsx */
+.form-error {
+  color: var(--color-error);
+  font-size: var(--font-size-small);
+}
+
+/* Success message after submit: used by components/coming-soon/NotifyForm.jsx */
+.form-success {
+  color: var(--color-success);
+  font-weight: var(--font-weight-button);
+}
+
+/* Letter reveal mask: used by components/coming-soon/RevealText.jsx.
+   Padding gives room for letters below the line (g, p); the negative margin removes that extra space again. */
+.reveal-mask {
+  padding-bottom: var(--reveal-mask-space);
+  margin-bottom: calc(var(--reveal-mask-space) * -1);
+}
+
+/* Phone field box (country select + number input): used by components/coming-soon/NotifyForm.jsx.
+   Same look as .input; the package's own classes (.PhoneInput...) are only restyled here. */
+.phone-input {
+  --PhoneInput-color--focus: var(--color-focus);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-medium);
+}
+
+/* Phone field focus ring: shown when the country select or the number input has focus */
+.phone-input:focus-within {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+}
+
+/* Phone field with an error: red border */
+.phone-input:has([aria-invalid="true"]) {
+  border-color: var(--color-error);
+}
+
+/* Number input inside the phone field: no own border or ring (the box above has them) */
+.phone-input .PhoneInputInput {
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--color-text);
+  font-family: var(--font-main);
+  font-size: var(--font-size-body);
+}

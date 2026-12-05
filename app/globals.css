@@ -1,5 +1,6 @@
-/* Global styles: Tailwind first, then our own CSS files in this order */
+/* Global styles: Tailwind first, then package CSS, then our own CSS files in this order */
 @import "tailwindcss";
+@import "react-phone-number-input/style.css"; /* base layout for the phone field's country select */
 @import "../styles/theme.css";
 @import "../styles/base.css";
 @import "../styles/components.css";

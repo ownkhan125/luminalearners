@@ -15,7 +15,7 @@ The full rulebook is `docs/workflow.pdf`. This file and `.claude/rules/styling.m
 
 - Next.js (latest), App Router, JavaScript only (`.js` / `.jsx`). No TypeScript.
 - Tailwind CSS v4 for layout + plain CSS files for the look. Styling rules: `.claude/rules/styling.md`.
-- Animation library: [none / Motion — decided with the owner].
+- Animation library: Motion (`motion` package, import from `"motion/react"`). Approved by the owner.
 - 3D / scroll libraries (Three.js, GSAP, ...): not used. Only after a separate owner approval.
 - Fonts via `next/font/google`, loaded once in `app/layout.jsx`: Space Grotesk (display: headings, logo)
   and Source Sans 3 (main: body, buttons). Colors: Amber Honey + Space Indigo (see styling.md).

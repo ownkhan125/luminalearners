@@ -78,7 +78,7 @@
 
 ## Animation
 
-- Interactions (hover, tap, scroll reveal, tabs, modals): [animation library] or CSS transitions.
+- Interactions (hover, tap, scroll reveal, tabs, modals): Motion (`"motion/react"`) or CSS transitions.
 - CSS `@keyframes` only for infinite background loops.
 - Scroll-scrubbed / 3D choreography (GSAP, Three.js): not used unless the owner approves it separately.
 - Animate only `transform` and `opacity`.

@@ -1,12 +1,11 @@
-import HeroSection from "@/components/sections/HeroSection";
-import FeaturesSection from "@/components/sections/FeaturesSection";
+import ComingSoonSection from "@/components/sections/ComingSoonSection";
 
-// Home page: only composes the sections, in scroll order
+// Home page: only the coming soon screen until the real website is built.
+// HeroSection and FeaturesSection are kept in components/sections/ for later.
 export default function HomePage() {
   return (
     <main className="flex flex-1 flex-col">
-      <HeroSection />
-      <FeaturesSection />
+      <ComingSoonSection />
     </main>
   );
 }

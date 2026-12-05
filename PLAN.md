@@ -14,7 +14,7 @@ When a step is done, it gets a ✅.
 |---|---|
 | Pages | [Home, About, Contact ...] |
 | Design style | Clean flat, Amber Honey + Space Indigo, Space Grotesk + Source Sans 3 (styling.md → Design system) |
-| Animation library | [none / Motion] |
+| Animation library | Motion (`motion` package) |
 | 3D / scroll libraries | Not used (no Three.js, no GSAP) |
 | Data | [dummy content first / API later] |
 
@@ -33,6 +33,9 @@ When a step is done, it gets a ✅.
 - [ ] **Step 4 — Layout.** Navbar and Footer in app/(site)/layout.jsx.
 
 ### Part B — Pages
+- [x] ✅ **Step 4b — Coming soon screen.** Home shows only a centered "Coming Soon" title with a Motion
+  load animation and a "Contact us" button that opens a modal with a name + phone (country select) + email form (UI only, nothing saved).
+  Navbar and Footer are hidden for now (files kept).
 - [ ] **Step 5 — Landing page: [Section name].**
 - [ ] **Step 6 — Landing page: [Section name].**
 
